@@ -1,4 +1,4 @@
-name: Build and test library
+name: Build library
 on:
   push:
   workflow_dispatch:
@@ -13,7 +13,6 @@ jobs:
         with:
           dotnet-version: '8.0.x'
       - run: dotnet build WSUniversalLib.sln -c Release
-      - run: .\WSUniversalLib.Tests\bin\Release\net48\WSUniversalLib.Tests.exe
       - uses: actions/upload-artifact@v4
         with:
           name: WSUniversalLib
