@@ -1,0 +1,20 @@
+name: Build and test library
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - run: dotnet build WSUniversalLib.sln -c Release
+      - run: .\WSUniversalLib.Tests\bin\Release\net48\WSUniversalLib.Tests.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WSUniversalLib
+          path: WSUniversalLib/bin/Release/net48/WSUniversalLib.dll
